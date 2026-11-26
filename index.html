@@ -389,7 +389,29 @@
 
   <h2 class="st">Calculator by Year of Birth</h2>
   <p>Find the specific state pension age and retirement date for your birth year:</p>
-  <div class="born-grid" id="born-grid"></div>
+  <div class="born-grid" id="born-grid">
+    <a href="/born-1955/" class="born-link">Born 1955<div class="spa">State pension age: 66</div></a>
+    <a href="/born-1956/" class="born-link">Born 1956<div class="spa">State pension age: 66</div></a>
+    <a href="/born-1957/" class="born-link">Born 1957<div class="spa">State pension age: 66</div></a>
+    <a href="/born-1958/" class="born-link">Born 1958<div class="spa">State pension age: 66</div></a>
+    <a href="/born-1959/" class="born-link">Born 1959<div class="spa">State pension age: 66</div></a>
+    <a href="/born-1960/" class="born-link">Born 1960<div class="spa">State pension age: 66–67 (varies)</div></a>
+    <a href="/born-1961/" class="born-link">Born 1961<div class="spa">State pension age: 66–67 (varies)</div></a>
+    <a href="/born-1962/" class="born-link">Born 1962<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1963/" class="born-link">Born 1963<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1964/" class="born-link">Born 1964<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1965/" class="born-link">Born 1965<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1966/" class="born-link">Born 1966<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1967/" class="born-link">Born 1967<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1968/" class="born-link">Born 1968<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1969/" class="born-link">Born 1969<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1970/" class="born-link">Born 1970<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1971/" class="born-link">Born 1971<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1972/" class="born-link">Born 1972<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1973/" class="born-link">Born 1973<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1974/" class="born-link">Born 1974<div class="spa">State pension age: 67</div></a>
+    <a href="/born-1975/" class="born-link">Born 1975<div class="spa">State pension age: 67</div></a>
+  </div>
 
   <!-- TOOLS SECTION -->
   <h2 class="st">More State Pension Calculators &amp; Guides</h2>
@@ -660,18 +682,6 @@ for (let y = 1944; y <= 1979; y++) {
   const opt = document.createElement('option');
   opt.value = y; opt.textContent = y;
   sel.appendChild(opt);
-}
-
-// Birth year grid links
-const bornGrid = document.getElementById('born-grid');
-for (let y = 1955; y <= 1975; y++) {
-  const isMixed = y === 1960 || y === 1961;
-  const spaLabel = isMixed ? '66–67 (varies)' : spaForBirth(y, 6).years;
-  const div = document.createElement('a');
-  div.href = `/born-${y}/`;
-  div.className = 'born-link';
-  div.innerHTML = `Born ${y}<div class="spa">State pension age: ${spaLabel}</div>`;
-  bornGrid.appendChild(div);
 }
 
 // ─── FUNCTIONS ──────────────────────────────────────────────
