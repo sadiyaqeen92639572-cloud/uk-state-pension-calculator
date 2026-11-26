@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WASPI Compensation Calculator 2026 — WASPI Women State Pension, Were You Affected?</title>
-<meta name="description" content="WASPI women born in the 1950s affected by the state pension age rise from 60 to 66. Check your WASPI compensation status, indicative tier, and how to maximise your state pension now.">
+<title>WASPI Compensation Calculator 2026: No Scheme, Check Your Age</title>
+<meta name="description" content="No WASPI compensation scheme exists (refused January 2026), so there is no payout to calculate. Check your State Pension age by date of birth and the latest status.">
 <meta name="keywords" content="waspi compensation calculator, waspi women, waspi state pension, women born 1950s state pension, waspi compensation, state pension age women 1950s, waspi claim, waspi compensation amount, waspi women born 1954 1955 1956 1957 1958 1959">
 <link rel="canonical" href="https://state-pension-calculator.co.uk/waspi/">
 <meta property="og:title" content="WASPI Women — State Pension Age Rise Impact &amp; Your Options 2026">
@@ -39,7 +39,7 @@
         {
           "@type": "Question",
           "name": "What did the Parliamentary Ombudsman say about WASPI women?",
-          "acceptedAnswer": { "@type": "Answer", "text": "In March 2024, the Parliamentary and Health Service Ombudsman (PHSO) found that the Department for Work and Pensions (DWP) had maladministered the notification of state pension age changes, and that this caused injustice to affected women. The PHSO recommended compensation. As of 2026, the government's response to these recommendations remains under ongoing political and legal discussion — check current news sources for the latest position." }
+          "acceptedAnswer": { "@type": "Answer", "text": "In March 2024, the Parliamentary and Health Service Ombudsman (PHSO) found that the Department for Work and Pensions (DWP) had maladministered the notification of state pension age changes, and that this caused injustice to affected women. The PHSO recommended compensation. The Government decided in December 2024, and again on 29 January 2026 after a fresh review, not to set up a compensation scheme. Check waspi.co.uk for news of the campaign's legal challenge." }
         },
         {
           "@type": "Question",
@@ -49,7 +49,7 @@
         {
           "@type": "Question",
           "name": "How do I know if I am a WASPI woman?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You are likely affected if: (1) You are a woman born between 6 April 1950 and 5 April 1960; (2) Your state pension age was increased from 60 to a later age (between 61 and 66); (3) You believe you were not given adequate notice of this change. The change was legislated by the Pensions Act 1995 and accelerated by the Pensions Act 2011." }
+          "acceptedAnswer": { "@type": "Answer", "text": "You are likely affected if: (1) You are a woman born between 6 April 1950 and 5 April 1960; (2) Your state pension age was increased from 60 to a later age (up to 66); (3) You believe you were not given adequate notice of this change. The change was legislated by the Pensions Act 1995 and accelerated by the Pensions Act 2011." }
         },
         {
           "@type": "Question",
@@ -189,17 +189,13 @@
 <div class="tool-wrapper">
   <div class="tool-card">
     <div class="form-grid">
-      <div class="form-group">
-        <label>Your Birth Year</label>
-        <select id="birthYear">
-          <option value="">Select year...</option>
-          <option value="1950">1950</option><option value="1951">1951</option>
-          <option value="1952">1952</option><option value="1953">1953</option>
-          <option value="1954">1954</option><option value="1955">1955</option>
-          <option value="1956">1956</option><option value="1957">1957</option>
-          <option value="1958">1958</option><option value="1959">1959</option>
-          <option value="1960">1960</option><option value="other">Other year</option>
-        </select>
+      <div class="form-group" style="grid-column:1/-1">
+        <label>Your Date of Birth</label>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1.5fr);gap:10px">
+          <select id="birthDay" aria-label="Birth day"></select>
+          <select id="birthMonth" aria-label="Birth month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+          <select id="birthYear" aria-label="Birth year"><option value="">Year...</option></select>
+        </div>
       </div>
       <div class="form-group">
         <label>NI Qualifying Years <span style="font-weight:400;text-transform:none;font-size:.74rem;color:#94a3b8"> — from gov.uk</span></label>
@@ -215,10 +211,10 @@
         <div class="rs" id="h-sub"></div>
       </div>
       <div class="waspi-box" id="waspi-status"></div>
-      <div class="r-grid">
-        <div class="r-stat purple"><div class="sv" id="r-original-spa">60</div><div class="sl">Original SPA (before changes)</div></div>
-        <div class="r-stat"><div class="sv" id="r-actual-spa"></div><div class="sl">Your actual SPA</div></div>
-        <div class="r-stat"><div class="sv" id="r-extra-wait"></div><div class="sl">Extra years you waited</div></div>
+      <div class="r-grid" id="r-grid">
+        <div class="r-stat purple"><div class="sv" id="r-original-spa">60</div><div class="sl">Women’s pension age before 1995</div></div>
+        <div class="r-stat"><div class="sv" id="r-actual-spa"></div><div class="sl">Your State Pension age</div></div>
+        <div class="r-stat"><div class="sv" id="r-extra-wait"></div><div class="sl">Extra wait after 60</div></div>
       </div>
       <div class="fca-notice">ℹ️ WASPI compensation status changes — check <a href="https://www.waspi.co.uk/" target="_blank" rel="noopener">waspi.co.uk</a> for latest updates. This tool provides information only, not legal advice.</div>
     </div>
@@ -231,38 +227,41 @@
   <h2>WASPI Timeline: What Happened</h2>
   <ul class="timeline-list">
     <li><span class="tl-year">1995</span><span class="tl-text">Pensions Act 1995 legislated equalisation of state pension age from 60 (women) to 65, phased between 2010–2020. Many women not informed.</span></li>
-    <li><span class="tl-year">2011</span><span class="tl-text">Pensions Act 2011 accelerated the rise to 65 and then to 66 by 2020. Some women's SPA changed by up to 6 years with as little as 18 months notice.</span></li>
+    <li><span class="tl-year">2011</span><span class="tl-text">Pensions Act 2011 sped up the rise: women's State Pension age reached 65 in November 2018 and 66, for men and women, by October 2020. For some women this added up to 18 months to the 1995 timetable.</span></li>
     <li><span class="tl-year">2015</span><span class="tl-text">WASPI campaign founded — women born in 1950s organise to demand compensation for inadequate notification.</span></li>
     <li><span class="tl-year">2020</span><span class="tl-text">State pension age reaches 66 for all — the final milestone of the equalisation process.</span></li>
     <li><span class="tl-year">Mar 2024</span><span class="tl-text">Parliamentary Ombudsman (PHSO) finds DWP guilty of maladministration and recommends compensation for affected women.</span></li>
-    <li><span class="tl-year">2024–26</span><span class="tl-text">Government's response to PHSO recommendation under ongoing political and legal debate. No compensation scheme confirmed as of July 2026 — check waspi.co.uk for latest.</span></li>
+    <li><span class="tl-year">Dec 2024</span><span class="tl-text">Government decides not to pay compensation.</span></li>
+    <li><span class="tl-year">Jan 2026</span><span class="tl-text">After a fresh review, the Government again decides against a compensation scheme. WASPI has since started a new judicial review — check waspi.co.uk for its progress.</span></li>
   </ul>
 
   <h2>Who qualifies as a WASPI woman?</h2>
-  <p>You are in the group the WASPI campaign represents if you are a woman born between <strong>6 April 1950 and 5 April 1960</strong> whose state pension age was raised from 60 to somewhere between 61 and 66. There is no formal register or eligibility test — "WASPI woman" describes anyone affected by the state pension age changes and the notification failures the Parliamentary Ombudsman identified, not a status you apply for.</p>
+  <p>You are in the group the WASPI campaign represents if you are a woman born between <strong>6 April 1950 and 5 April 1960</strong> whose state pension age was raised from 60 to as much as 66. There is no formal register or eligibility test — "WASPI woman" describes anyone affected by the state pension age changes and the notification failures the Parliamentary Ombudsman identified, not a status you apply for.</p>
 
   <h2>State Pension Age by Birth Year (Women Born 1950–1960)</h2>
-  <p class="source-tag" style="font-size:.78rem;color:var(--muted);margin:-8px 0 12px;">Source: <a href="https://commonslibrary.parliament.uk/research-briefings/cbp-7405/" target="_blank" rel="noopener">House of Commons Library — State Pension age timetable for women born in the 1950s</a>. Figures are single-year approximations — your exact SPA depends on your precise birth date; check <a href="https://www.gov.uk/state-pension-age" target="_blank" rel="noopener">gov.uk/state-pension-age</a> for your specific date.</p>
+  <p class="source-tag" style="font-size:.78rem;color:var(--muted);margin:-8px 0 12px;">Source: <a href="https://www.gov.uk/government/publications/state-pension-age-timetable/state-pension-age-timetable" target="_blank" rel="noopener">GOV.UK State Pension age timetable</a>. Your exact date depends on your date of birth: use the checker above.</p>
+  <div style="overflow-x:auto">
   <table class="data-table">
-    <thead><tr><th>Birth Year</th><th>Original SPA (pre-1995)</th><th>Approx. Actual SPA</th><th>Extra Wait</th></tr></thead>
+    <thead><tr><th>Born</th><th>State Pension age</th><th>Date reached</th><th>Extra wait after 60</th></tr></thead>
     <tbody>
-      <tr><td>1950</td><td>60</td><td>60–61</td><td>0–1 year</td></tr>
-      <tr><td>1951</td><td>60</td><td>61–62</td><td>1–2 years</td></tr>
-      <tr><td>1952</td><td>60</td><td>62–63</td><td>2–3 years</td></tr>
-      <tr><td>1953</td><td>60</td><td>63–65</td><td>3–5 years</td></tr>
-      <tr><td>1954</td><td>60</td><td>65–66</td><td>5–6 years</td></tr>
-      <tr><td class="hl">1955–1959</td><td class="hl">60</td><td class="hl">66</td><td class="hl">6 years</td></tr>
-      <tr><td>1960 (before April)</td><td>60</td><td>66</td><td>6 years</td></tr>
+      <tr><td>1950 (from 6 April)</td><td>60 to 60y 9m</td><td>May 2010 to Sep 2011</td><td>0 months to 9 months</td></tr>
+      <tr><td>1951</td><td>60y 8m to 61y 9m</td><td>Sep 2011 to Sep 2013</td><td>8 months to 1y 9m</td></tr>
+      <tr><td>1952</td><td>61y 8m to 62y 9m</td><td>Sep 2013 to Sep 2015</td><td>1y 8m to 2y 9m</td></tr>
+      <tr><td>1953</td><td>62y 8m to 65y 3m</td><td>Sep 2015 to Mar 2019</td><td>2y 8m to 5y 3m</td></tr>
+      <tr><td>1954</td><td>65y 2m to 66</td><td>Mar 2019 to Dec 2020</td><td>5y 2m to 6 years</td></tr>
+      <tr><td class="hl">1955–1959</td><td class="hl">66</td><td class="hl">Jan 2021 to Dec 2025</td><td class="hl">6 years</td></tr>
+      <tr><td>1960 (to 5 April)</td><td>66</td><td>Jan 2026 to Apr 2026</td><td>6 years</td></tr>
     </tbody>
   </table>
-  <p style="font-size:.82rem;">Anyone born <strong>6 October 1954 – 5 April 1960</strong> reached State Pension age on their <strong>66th</strong> birthday — the group most central to the WASPI campaign, since the Pensions Act 2011 accelerated their SPA to 66 with far less notice than the Pensions Act 1995's original, slower move to 65.</p>
+  </div>
+  <p style="font-size:.82rem;">Anyone born <strong>6 October 1954 – 5 April 1960</strong> reached State Pension age on their <strong>66th</strong> birthday. The Pensions Act 2011 added the most time, about 18 months, for women born between 6 December 1953 and 5 November 1954.</p>
 
   <h2>WASPI dates of birth</h2>
-  <p>The WASPI campaign covers women born between <strong>6 April 1950 and 5 April 1960</strong> — the group whose state pension age was moved above 60 by the Pensions Act 1995 and then accelerated by the Pensions Act 2011. Women born earlier in that window saw a smaller change; those born <strong>6 October 1954 – 5 April 1960</strong> had their pension age raised the full six years to 66, with the shortest notice.</p>
+  <p>The WASPI campaign covers women born between <strong>6 April 1950 and 5 April 1960</strong> — the group whose state pension age was moved above 60 by the Pensions Act 1995 and then accelerated by the Pensions Act 2011. Women born earlier in that window saw a smaller change; those born <strong>6 October 1954 – 5 April 1960</strong> had their pension age raised the full six years to 66.</p>
   <p>Women born on or after <strong>6 April 1960</strong> are outside the core WASPI group — their pension age rises from 66 to 67 on a later, separately legislated timetable.</p>
 
   <h2>WASPI Compensation Scheme Tracker</h2>
-  <p><strong>Current status (verified 30 Jul 2026): no compensation is being paid.</strong> Following its fresh review, the Government confirmed in January 2026 that it would not pay WASPI compensation, citing DWP research that 73% of affected women knew about the pension age change by 2004, and citing an estimated cost of up to £10.5 billion to compensate all affected women as "unfair and disproportionate" to taxpayers.</p>
+  <p><strong>Current status (checked 26 Nov 2026): no compensation is being paid.</strong> On 29 January 2026, after a fresh review, the Government <a href="https://www.gov.uk/government/publications/government-response-to-parliamentary-and-health-service-ombudsmans-investigation-into-womens-state-pension-age-communications-and-associated-issues/governments-new-decision-womens-state-pension-age-communications" target="_blank" rel="noopener">decided against a compensation scheme</a>, calling one "neither fair nor feasible". It cited 2004 research in which 73% of people aged 45 to 54 said they were aware State Pension age was increasing, and put the cost of paying all 1950s-born women at the Level 4 range at up to around £10.3 billion.</p>
   <table class="data-table">
     <thead><tr><th>Date</th><th>Development</th></tr></thead>
     <tbody>
@@ -271,6 +270,7 @@
       <tr><td>2025</td><td>WASPI campaign pursues legal challenge against the refusal; Government announces a fresh review of its decision.</td></tr>
       <tr><td>Dec 2025</td><td>WASPI withdraws its legal challenge pending the outcome of the Government's review.</td></tr>
       <tr><td class="hl">Jan 2026</td><td class="hl">Government confirms, following the review, that compensation will still not be paid.</td></tr>
+      <tr><td>Jun 2026</td><td>WASPI publishes an <a href="https://waspi.co.uk/legal-update-2nd-june-2026/" target="_blank" rel="noopener">update on a new judicial review</a>. We found no court ruling as of 26 November 2026.</td></tr>
     </tbody>
   </table>
   <div class="waspi-box">📊 <strong>Indicative PHSO tier only — not a payment.</strong> The Ombudsman's Level 4 recommendation of £1,000–£2,950 per affected woman was never adopted as Government policy and is not currently being paid to anyone. This figure exists purely as the Ombudsman's own severity-of-injustice guidance, not an entitlement calculator. For the latest position, check <a href="https://www.waspi.co.uk/" target="_blank" rel="noopener">waspi.co.uk</a> or gov.uk news.</div>
@@ -306,15 +306,15 @@
   <h2>Frequently Asked Questions</h2>
   <div class="faq-item">
     <button class="faq-q" onclick="toggleFaq(this)">Who are the WASPI women?</button>
-    <div class="faq-a">Women born between 6 April 1950 and 5 April 1960 whose state pension age was raised from 60 to 65 or 66, with inadequate notice. WASPI (Women Against State Pension Inequality) campaigns for compensation for the financial hardship caused by this lack of notification.</div>
+    <div class="faq-a">Women born between 6 April 1950 and 5 April 1960 whose state pension age was raised above 60, up to 66, with inadequate notice. WASPI (Women Against State Pension Inequality) campaigns for compensation for the financial hardship caused by this lack of notification.</div>
   </div>
   <div class="faq-item">
     <button class="faq-q" onclick="toggleFaq(this)">What did the Parliamentary Ombudsman say?</button>
-    <div class="faq-a">In March 2024, the PHSO found the DWP guilty of <strong>maladministration</strong> in how it notified women of the state pension age changes, and recommended compensation. As of July 2026, the government's formal response and any compensation scheme remain under political discussion. Check waspi.co.uk for the latest.</div>
+    <div class="faq-a">In March 2024, the PHSO found the DWP guilty of <strong>maladministration</strong> in how it notified women of the state pension age changes, and recommended compensation. The Government decided in December 2024, and again on 29 January 2026 after a fresh review, not to set up a compensation scheme. Check waspi.co.uk for news of the campaign's legal challenge.</div>
   </div>
   <div class="faq-item">
     <button class="faq-q" onclick="toggleFaq(this)">Am I a WASPI woman?</button>
-    <div class="faq-a">You are likely affected if you are a woman born between 6 April 1950 and 5 April 1960, and your state pension age was raised above 60. The earlier you were born in this range, the smaller the change; women born on or after 6 October 1954 through 5 April 1960 faced the full 6-year rise to 66, with the least notice.</div>
+    <div class="faq-a">You are likely affected if you are a woman born between 6 April 1950 and 5 April 1960, and your state pension age was raised above 60. The earlier you were born in this range, the smaller the change; women born on or after 6 October 1954 through 5 April 1960 faced the full 6-year rise to 66.</div>
   </div>
   <div class="faq-item">
     <button class="faq-q" onclick="toggleFaq(this)">Is there WASPI compensation I can claim now?</button>
@@ -370,7 +370,7 @@
 
 <footer>
   <div class="container">
-    <div class="fca-footer">WASPI information guide — factual information only, not legal advice. Compensation status as of July 2026: no scheme confirmed. For latest updates: <a href="https://www.waspi.co.uk/">waspi.co.uk</a>. For personalised financial advice, consult an FCA-authorised adviser.</div>
+    <div class="fca-footer">WASPI information guide — factual information only, not legal advice. Compensation status checked 26 November 2026: no compensation scheme. For latest updates: <a href="https://www.waspi.co.uk/">waspi.co.uk</a>. For personalised financial advice, consult an FCA-authorised adviser.</div>
     <p>WASPI women guide · <a href="/">Main Calculator</a> · <a href="/divorced-women/">Divorced Women</a> · <a href="/ni-gaps/">NI Gaps</a> · <a href="/state-pension-forecast/">Forecast</a></p>
     <p style="font-size:.72rem;margin-top:8px;color:#cbd5e1;font-weight:600;">Independent, open-source calculator — not affiliated with, endorsed by, or connected to HM Government, DWP, or gov.uk. Not to be confused with similarly-named third-party sites.</p>
     <p style="font-size:.72rem;margin-top:8px;">State Pension calculator is part of Gesmine-Invest Limited, registered UK company number 14120136, registered office address at Hardy House, 269 Poynders Gardens, London, London, United Kingdom, SW4 8PQ.</p>
@@ -379,32 +379,77 @@
 
 <script>
 const FULL = 241.30; const MAX = 35;
-// Approximate SPA by birth year for 1950s women
-// Single-year approximation — real SPA depends on exact birth month.
-// Source: House of Commons Library CBP-7405. Anyone born 6 Oct 1954 – 5 Apr 1960 = SPA 66.
-const SPA_MAP = { 1950:60, 1951:61, 1952:62, 1953:64, 1954:66, 1955:66, 1956:66, 1957:66, 1958:66, 1959:66, 1960:66 };
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fill(id, from, to) {
+  const sel = document.getElementById(id);
+  for (let v = from; v <= to; v++) sel.add(new Option(v, v));
+}
+fill('birthDay', 1, 31);
+fill('birthYear', 1940, 1980);
+
+// Women's State Pension age, GOV.UK timetable (Pensions Acts 1995 and 2011).
+// Bands run from the 6th of a month to the 5th of the next.
+function womenSpaDate(dob) {
+  const band = (year, month) => (dob.getFullYear() - year) * 12 + dob.getMonth() - month - (dob.getDate() >= 6 ? 0 : 1);
+  if (dob < new Date(1953, 3, 6)) return new Date(2010, 4 + 2 * band(1950, 3), 6);
+  if (dob < new Date(1953, 11, 6)) return new Date(2016, 6 + 4 * band(1953, 3), 6);
+  if (dob < new Date(1954, 9, 6)) return new Date(2019, 2 + 2 * band(1953, 11), 6);
+  const y = dob.getFullYear() + 66;
+  return new Date(y, dob.getMonth(), Math.min(dob.getDate(), new Date(y, dob.getMonth() + 1, 0).getDate()));
+}
+
+// Completed months of age on a given date.
+function monthsOld(dob, date) {
+  return (date.getFullYear() - dob.getFullYear()) * 12 + date.getMonth() - dob.getMonth() - (date.getDate() < dob.getDate() ? 1 : 0);
+}
+
+function fmtAge(months) {
+  const rest = months % 12;
+  return Math.floor(months / 12) + (rest ? `y ${rest}m` : '');
+}
+
+function fmtWait(months) {
+  const y = Math.floor(months / 12), m = months % 12;
+  if (y && m) return `${y}y ${m}m`;
+  if (y) return `${y} year${y !== 1 ? 's' : ''}`;
+  return `${m} month${m !== 1 ? 's' : ''}`;
+}
 
 function check() {
   const by = parseInt(document.getElementById('birthYear').value);
+  const bm = parseInt(document.getElementById('birthMonth').value);
+  const bd = parseInt(document.getElementById('birthDay').value);
   const ni = parseInt(document.getElementById('niYears').value) || 0;
-  if (!by || by === 'other') { alert('Select your birth year.'); return; }
-  const spa = SPA_MAP[by] || 66;
-  const extraWait = Math.max(0, spa - 60);
-  const pension = Math.min(ni, MAX) / MAX * FULL;
+  if (!by) { alert('Select your birth year.'); return; }
+  const dob = new Date(by, bm - 1, bd);
+  if (dob.getMonth() !== bm - 1) { alert('Please select a valid date of birth.'); return; }
 
-  document.getElementById('h-pension').textContent = '£' + pension.toFixed(2) + '/week';
-  document.getElementById('h-sub').textContent = `Based on ${Math.min(ni,MAX)} NI qualifying years · Full pension: £241.30/week`;
+  const inGroup = dob >= new Date(1950, 3, 6) && dob < new Date(1960, 3, 6);
+  const oldRules = dob < new Date(1953, 3, 6);
+  const pension = ni < 10 ? 0 : Math.min(ni, MAX) / MAX * FULL;
+
+  document.getElementById('h-pension').textContent = oldRules ? 'Old rules apply' : '£' + pension.toFixed(2) + '/week';
+  document.getElementById('h-sub').textContent = oldRules
+    ? 'Women born before 6 April 1953 get the basic State Pension, not the new State Pension. Check gov.uk for your amount.'
+    : ni < 10 ? 'You need at least 10 NI qualifying years for the new State Pension'
+    : `Estimate based on ${Math.min(ni, MAX)} NI qualifying years · Full new State Pension: £241.30/week`;
 
   const box = document.getElementById('waspi-status');
-  if (by >= 1950 && by <= 1960) {
-    box.innerHTML = `<strong>✅ You are likely a WASPI woman.</strong> Your state pension age was raised from 60 to ${spa} — an extra ${extraWait} year${extraWait!==1?'s':''} of waiting. Register at <a href="https://www.waspi.co.uk/" target="_blank" rel="noopener">waspi.co.uk</a> to stay informed of any compensation developments.`;
+  document.getElementById('r-grid').style.display = inGroup ? '' : 'none';
+  if (inGroup) {
+    const date = womenSpaDate(dob);
+    const age = monthsOld(dob, date);
+    // 29 February birthdays reaching pension age in a non-leap year: leave the exact day to GOV.UK.
+    const leapCase = bm === 2 && bd === 29 && date.getDate() !== 29;
+    const when = leapCase ? `in ${date.getFullYear()} (check GOV.UK for the exact day)` : `on ${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+    const ageText = leapCase ? '66' : fmtAge(age);
+    box.innerHTML = `<strong>✅ If you are a woman, you are in the WASPI birth date range.</strong> Your State Pension age was raised from 60 to ${ageText}: you reached it ${when}. Register at <a href="https://www.waspi.co.uk/" target="_blank" rel="noopener">waspi.co.uk</a> to stay informed of any compensation developments.`;
+    document.getElementById('r-original-spa').textContent = '60';
+    document.getElementById('r-actual-spa').textContent = ageText;
+    document.getElementById('r-extra-wait').textContent = leapCase ? '6 years' : fmtWait(age - 720);
   } else {
-    box.innerHTML = `<strong>ℹ️ You fall outside the core WASPI birth year range (1950–1960).</strong> The WASPI campaign specifically covers women born between 6 April 1950 and 5 April 1960.`;
+    box.innerHTML = `<strong>ℹ️ Your date of birth is outside the WASPI range.</strong> The WASPI campaign covers women born between 6 April 1950 and 5 April 1960. For your State Pension age, use the <a href="/">main calculator</a> or gov.uk.`;
   }
-
-  document.getElementById('r-original-spa').textContent = '60';
-  document.getElementById('r-actual-spa').textContent = spa;
-  document.getElementById('r-extra-wait').textContent = extraWait + ' year' + (extraWait!==1?'s':'');
 
   document.getElementById('result').style.display = 'block';
   document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });

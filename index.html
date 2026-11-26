@@ -62,7 +62,7 @@
         {
           "@type": "Question",
           "name": "What is the state pension age in the UK?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The state pension age is currently 66 for both men and women born before 6 April 1960. It will rise to 67 between 2026 and 2028 for those born between 6 April 1960 and 5 April 1977. It is proposed to rise to 68 for those born from 6 April 1977, though this has not yet been confirmed by law." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The state pension age is currently 66 for both men and women born before 6 April 1960. It is rising to 67 between 2026 and 2028: people born between 6 April 1960 and 5 March 1961 get 66 plus 1 to 11 months, and people born between 6 March 1961 and 5 April 1977 get 67. Under current law it rises to 68 between 2044 and 2046 for people born from 6 April 1977." }
         },
         {
           "@type": "Question",
@@ -119,7 +119,7 @@
       "totalTime": "PT2M",
       "tool": [{ "@type": "HowToTool", "name": "UK State Pension Calculator" }],
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Enter your date of birth", "text": "Select your birth year and month to determine your state pension age (66, 67, or 68 depending on when you were born)." },
+        { "@type": "HowToStep", "position": 1, "name": "Enter your date of birth", "text": "Select your date of birth to determine your state pension age (66, 67, or 68 depending on when you were born)." },
         { "@type": "HowToStep", "position": 2, "name": "Enter your NI qualifying years", "text": "Enter the number of qualifying National Insurance years you have, or estimate based on your working history. You can find the exact figure in your official state pension forecast on gov.uk." },
         { "@type": "HowToStep", "position": 3, "name": "Select your employment status", "text": "Select whether you are employed, self-employed, or have gaps/credits (e.g. from child benefit or carer's allowance)." },
         { "@type": "HowToStep", "position": 4, "name": "View your pension estimate", "text": "The calculator shows your state pension age, exact retirement date, and estimated weekly, monthly and annual pension amount based on 2026/27 rates." }
@@ -284,22 +284,22 @@
   <div class="tool-card">
 
     <div class="form-grid">
-      <div class="form-group">
-        <label>Birth Year</label>
-        <select id="birthYear">
-          <option value="">Select year...</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Birth Month</label>
-        <select id="birthMonth">
-          <option value="1">January</option><option value="2">February</option>
-          <option value="3">March</option><option value="4">April</option>
-          <option value="5">May</option><option value="6">June</option>
-          <option value="7">July</option><option value="8">August</option>
-          <option value="9">September</option><option value="10">October</option>
-          <option value="11">November</option><option value="12">December</option>
-        </select>
+      <div class="form-group full">
+        <label>Date of Birth <span class="hint"> — day, month, year</span></label>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1.5fr);gap:10px">
+          <select id="birthDay" aria-label="Birth day"></select>
+          <select id="birthMonth" aria-label="Birth month">
+            <option value="1">January</option><option value="2">February</option>
+            <option value="3">March</option><option value="4">April</option>
+            <option value="5">May</option><option value="6">June</option>
+            <option value="7">July</option><option value="8">August</option>
+            <option value="9">September</option><option value="10">October</option>
+            <option value="11">November</option><option value="12">December</option>
+          </select>
+          <select id="birthYear" aria-label="Birth year">
+            <option value="">Select year...</option>
+          </select>
+        </div>
       </div>
       <div class="form-group full">
         <label>NI Qualifying Years <span class="hint"> — check your forecast at gov.uk if unsure</span></label>
@@ -375,17 +375,19 @@
   <p>Quick answers for common NI year counts: with 20 years you'd get roughly £137.89/week (£7,170/year); with 30 years, £206.83/week (£10,755/year); with the full 35 years, £241.30/week (£12,548/year). Not sure how many qualifying years you have? Your real figure is on your <a href="/state-pension-forecast/">official gov.uk forecast</a> — this calculator estimates from whatever NI year count you enter above.</p>
 
   <h2 class="st">State Pension Age by Birth Year</h2>
-  <p>The state pension age depends entirely on when you were born. It is currently 66 and rising to 67 (2026–2028) and 68 (proposed 2044–2046).</p>
+  <p>The state pension age depends entirely on when you were born. It is rising from 66 to 67 (2026–2028), then to 68 (2044–2046) under current law.</p>
 
   <table class="data-table">
     <thead><tr><th>Date of Birth</th><th>State Pension Age</th><th>When You Can Claim</th></tr></thead>
     <tbody>
       <tr><td>Before 6 April 1960</td><td class="highlight">66</td><td>Already reached or soon</td></tr>
-      <tr><td>6 April 1960 – 5 April 1977</td><td class="highlight">67</td><td>From 2026 onwards (phased)</td></tr>
-      <tr><td>From 6 April 1977</td><td class="highlight">68*</td><td>Proposed — not yet confirmed in law</td></tr>
+      <tr><td>6 April 1960 – 5 March 1961</td><td class="highlight">66 + 1 to 11 months</td><td>May 2026 – February 2028</td></tr>
+      <tr><td>6 March 1961 – 5 April 1977</td><td class="highlight">67</td><td>From March 2028</td></tr>
+      <tr><td>6 April 1977 – 5 April 1978</td><td class="highlight">Between 67 and 68*</td><td>Fixed dates, May 2044 – March 2046</td></tr>
+      <tr><td>From 6 April 1978</td><td class="highlight">68*</td><td>68th birthday</td></tr>
     </tbody>
   </table>
-  <p style="font-size:.82rem;color:var(--muted);">*The increase to 68 has been recommended but not yet enacted. Check gov.uk for the latest confirmed dates.</p>
+  <p style="font-size:.82rem;color:var(--muted);">*Current law (Pensions Act 2007). Government reviews could change this timetable. Check the <a href="https://www.gov.uk/government/publications/state-pension-age-timetable/state-pension-age-timetable">GOV.UK timetable</a>.</p>
 
   <h2 class="st">Calculator by Year of Birth</h2>
   <p>Find the specific state pension age and retirement date for your birth year:</p>
@@ -535,8 +537,10 @@
     <h3 style="font-size:1rem;margin:0 0 12px;">State Pension Age (SPA) Logic</h3>
     <div style="background:#1e3a5f;color:#e2e8f0;border-radius:8px;padding:18px 20px;font-family:'Courier New',monospace;font-size:0.83rem;line-height:2;margin-bottom:8px;">
       if birth_date &lt; 6 Apr 1960  → SPA = 66<br>
-      if birth_date ≥ 6 Apr 1960 and &lt; 6 Apr 1977  → SPA = 67 (phased 2026–2028)<br>
-      if birth_date ≥ 6 Apr 1977  → SPA = 68 (proposed, not yet law)
+      if birth_date ≥ 6 Apr 1960 and &lt; 6 Mar 1961  → SPA = 66 + 1 to 11 months<br>
+      if birth_date ≥ 6 Mar 1961 and &lt; 6 Apr 1977  → SPA = 67<br>
+      if birth_date ≥ 6 Apr 1977 and &lt; 6 Apr 1978  → fixed dates, 2044–2046<br>
+      if birth_date ≥ 6 Apr 1978  → SPA = 68
     </div>
     <p style="font-size:0.78rem;color:#94a3b8;margin:0;">All inputs are public statutory rates. This calculator applies them deterministically — no rounding beyond pence. Verify your personal NI record at gov.uk/check-state-pension.</p>
   </div>
@@ -569,7 +573,7 @@
   </div>
   <div class="faq-item">
     <button class="faq-q" onclick="toggleFaq(this)">What is the state pension age in the UK?</button>
-    <div class="faq-a">Currently <strong>66 for both men and women</strong>. It rises to 67 between 2026 and 2028 for those born between 6 April 1960 and 5 April 1977. A further rise to 68 has been proposed for those born from 6 April 1977 onwards, but this has not yet been confirmed in law. Use our state pension age calculator above to get your personal retirement date.</div>
+    <div class="faq-a">Currently <strong>66 for both men and women</strong>. It is rising to 67 between 2026 and 2028: those born between 6 April 1960 and 5 March 1961 get 66 plus 1 to 11 months, and those born between 6 March 1961 and 5 April 1977 get 67. Under current law it rises to 68 between 2044 and 2046 for those born from 6 April 1977. Use our state pension age calculator above to get your personal retirement date.</div>
   </div>
   <div class="faq-item">
     <button class="faq-q" onclick="toggleFaq(this)">How many NI years do I need for the full state pension?</button>
@@ -684,39 +688,48 @@ for (let y = 1944; y <= 1979; y++) {
   sel.appendChild(opt);
 }
 
+const daySel = document.getElementById('birthDay');
+for (let d = 1; d <= 31; d++) {
+  const opt = document.createElement('option');
+  opt.value = d; opt.textContent = d;
+  daySel.appendChild(opt);
+}
+
 // ─── FUNCTIONS ──────────────────────────────────────────────
-// Real DWP timetable: SPA rises 66→67 gradually for those born 6 Apr 1960 – 5 Mar 1961
-// (one extra month per birth-month in that band), flat before/after. Source: gov.uk SPA timetable.
-function spaForBirth(year, month) {
-  const cutoffStart = 1960 * 12 + 4; // 6 Apr 1960
-  const cutoffEnd = 1961 * 12 + 3;   // 6 Mar 1961 (flat 67 from here)
-  const ym = year * 12 + month;
-  if (ym < cutoffStart) return { years: 66, months: 0 };
-  if (ym >= cutoffEnd) {
-    if (year < 1977 || (year === 1977 && month < 4)) return { years: 67, months: 0 };
-    return { years: 68, months: 0 };
+// GOV.UK State Pension age timetable. Bands run from the 6th of a month to the 5th of the next.
+// Pensions Act 2014 (66 to 67) and Pensions Act 2007 (67 to 68).
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// Same day of the month, or the last day if that month is shorter.
+function addAge(dob, years, months) {
+  const y = dob.getFullYear() + years;
+  const m = dob.getMonth() + months;
+  const lastDay = new Date(y, m + 1, 0).getDate();
+  return new Date(y, m, Math.min(dob.getDate(), lastDay));
+}
+
+// Returns { label, date }. date is null for people born before 6 October 1954,
+// whose State Pension age was under 66 and depended on sex.
+function statePensionAge(dob) {
+  if (dob < new Date(1954, 9, 6)) return { label: 'Under 66', date: null };
+  const y = dob.getFullYear();
+  const bandIndex = baseYear => (y - baseYear) * 12 + dob.getMonth() - 3 - (dob.getDate() >= 6 ? 0 : 1);
+
+  if (dob < new Date(1960, 3, 6)) return { label: '66', date: addAge(dob, 66, 0) };
+  if (dob < new Date(1961, 2, 6)) {
+    const extra = bandIndex(1960) + 1;
+    return { label: `66y ${extra}m`, date: addAge(dob, 66, extra) };
   }
-  return { years: 66, months: (ym - cutoffStart) + 1 };
-}
-
-function fmtSPA(spa) {
-  return spa.months ? `${spa.years}y ${spa.months}m` : String(spa.years);
-}
-
-function getRetirementDate(birthYear, birthMonth, spa) {
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const totalMonths = (birthMonth - 1) + spa.months;
-  const retYear = birthYear + spa.years + Math.floor(totalMonths / 12);
-  return `${months[totalMonths % 12]} ${retYear}`;
-}
-
-function yearsUntilRetirement(birthYear, birthMonth, spa) {
-  const now = new Date();
-  const totalMonths = (birthMonth - 1) + spa.months;
-  const retYear = birthYear + spa.years + Math.floor(totalMonths / 12);
-  const retDate = new Date(retYear, totalMonths % 12);
-  const diff = (retDate - now) / (1000 * 60 * 60 * 24 * 365.25);
-  return diff;
+  if (dob < new Date(1977, 3, 6)) return { label: '67', date: addAge(dob, 67, 0) };
+  if (dob < new Date(1978, 3, 6)) {
+    // Fixed dates: 6 May 2044, then every two months up to 6 March 2046.
+    const date = new Date(2044, 4 + 2 * bandIndex(1977), 6);
+    let months = (date.getFullYear() - y) * 12 + date.getMonth() - dob.getMonth();
+    if (date.getDate() < dob.getDate()) months--;
+    const rest = months % 12;
+    return { label: Math.floor(months / 12) + (rest ? `y ${rest}m` : ''), date };
+  }
+  return { label: '68', date: addAge(dob, 68, 0) };
 }
 
 function fmtGBP(n) {
@@ -726,16 +739,23 @@ function fmtGBP(n) {
 function calculate() {
   const birthYear = parseInt(document.getElementById('birthYear').value);
   const birthMonth = parseInt(document.getElementById('birthMonth').value);
+  const birthDay = parseInt(document.getElementById('birthDay').value);
   const niYears = parseInt(document.getElementById('niNum').value) || 0;
 
   if (!birthYear) { alert('Please select your birth year.'); return; }
+  const dob = new Date(birthYear, birthMonth - 1, birthDay);
+  if (dob.getMonth() !== birthMonth - 1) { alert('Please select a valid date of birth.'); return; }
 
-  const spa = spaForBirth(birthYear, birthMonth);
+  const spa = statePensionAge(dob);
   const pension = niYears < MIN_YEARS ? 0 : Math.min(niYears, YEARS_FOR_FULL) / YEARS_FOR_FULL * FULL_PENSION_WEEKLY;
   const monthly = pension * 52 / 12;
   const annual = pension * 52;
-  const retDate = getRetirementDate(birthYear, birthMonth, spa);
-  const yearsLeft = yearsUntilRetirement(birthYear, birthMonth, spa);
+  // 29 February birthdays reaching pension age in a non-leap year: leave the exact day to GOV.UK.
+  const leapCase = birthMonth === 2 && birthDay === 29 && spa.date && spa.date.getDate() !== 29;
+  const retDate = !spa.date ? 'Already reached'
+    : leapCase ? `Check GOV.UK (${spa.date.getFullYear()})`
+    : `${spa.date.getDate()} ${MONTHS[spa.date.getMonth()]} ${spa.date.getFullYear()}`;
+  const yearsLeft = spa.date ? (spa.date - new Date()) / (1000 * 60 * 60 * 24 * 365.25) : 0;
   const pct = Math.round(Math.min(niYears, YEARS_FOR_FULL) / YEARS_FOR_FULL * 100);
   const missing = Math.max(0, YEARS_FOR_FULL - niYears);
 
@@ -746,9 +766,9 @@ function calculate() {
 
   document.getElementById('r-monthly').textContent = niYears < MIN_YEARS ? '£0' : fmtGBP(monthly);
   document.getElementById('r-annual').textContent = niYears < MIN_YEARS ? '£0' : '£' + Math.round(annual).toLocaleString();
-  document.getElementById('r-spa').textContent = fmtSPA(spa);
+  document.getElementById('r-spa').textContent = spa.label;
   document.getElementById('r-date').textContent = retDate;
-  document.getElementById('r-years-left').textContent = yearsLeft > 0 ? yearsLeft.toFixed(1) + ' yrs' : 'Reached';
+  document.getElementById('r-years-left').textContent = yearsLeft >= 0.1 ? yearsLeft.toFixed(1) + ' yrs' : yearsLeft > 0 ? 'Under 2 months' : 'Reached';
   document.getElementById('r-missing').textContent = missing > 0 ? missing + ' years' : '✅ Full';
   document.getElementById('r-bar').style.width = pct + '%';
   document.getElementById('r-bar-label').textContent = `${niYears} of 35 NI years`;

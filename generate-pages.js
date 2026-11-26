@@ -40,6 +40,42 @@ function getRetirementYear(birthYear, spa) {
 // (needs ~2-3 months of accumulated impressions at ~40-45/month to read CTR; don't read results earlier).
 const TREATED_YEARS = [1966];
 
+// Born 1960 and 1961: own content, because State Pension age depends on the exact birth date.
+// Source: GOV.UK State Pension age timetable, Table 4 (Pensions Act 2014) and its notes.
+// "Date reached" ranges = birth date range + that age.
+const EXACT_YEARS = {
+  1960: {
+    spaLabel: '66 to 66y 9m',
+    window: 'January 2026 – September 2027',
+    rows: [
+      ['1 January – 5 April 1960', '66', '1 January – 5 April 2026'],
+      ['6 April – 5 May 1960', '66 and 1 month', '6 May – 5 June 2026'],
+      ['6 May – 5 June 1960', '66 and 2 months', '6 July – 5 August 2026'],
+      ['6 June – 5 July 1960', '66 and 3 months', '6 September – 5 October 2026'],
+      ['6 July – 5 August 1960', '66 and 4 months', '6 November – 5 December 2026'],
+      ['6 August – 5 September 1960', '66 and 5 months', '6 January – 5 February 2027'],
+      ['6 September – 5 October 1960', '66 and 6 months', '6 March – 5 April 2027'],
+      ['6 October – 5 November 1960', '66 and 7 months', '6 May – 5 June 2027'],
+      ['6 November – 5 December 1960', '66 and 8 months', '6 July – 5 August 2027'],
+      ['6 – 31 December 1960', '66 and 9 months', '6 – 30 September 2027'],
+    ],
+    monthEnd: 'If you were born on 31 July 1960, you reach State Pension age on 30 November 2026. If you were born on 31 December 1960, you reach it on 30 September 2027.',
+    other: 1961,
+  },
+  1961: {
+    spaLabel: '66y 9m to 67',
+    window: 'October 2027 – December 2028',
+    rows: [
+      ['1 – 5 January 1961', '66 and 9 months', '1 – 5 October 2027'],
+      ['6 January – 5 February 1961', '66 and 10 months', '6 November – 5 December 2027'],
+      ['6 February – 5 March 1961', '66 and 11 months', '6 January – 5 February 2028'],
+      ['6 March – 31 December 1961', '67', '6 March – 31 December 2028'],
+    ],
+    monthEnd: 'If you were born on 31 January 1961, you reach State Pension age on 30 November 2027.',
+    other: 1960,
+  },
+};
+
 function calcPension(niYears) {
   if (niYears < 10) return 0;
   return Math.min(niYears, 35) / 35 * FULL_PENSION_WEEKLY;
@@ -66,7 +102,8 @@ for (let year = 1955; year <= 1975; year++) {
   const minRetYear = Math.min(...allMonths.map((b, i) => retDateFor(i + 1, b)));
   const maxRetYear = Math.max(...allMonths.map((b, i) => retDateFor(i + 1, b)));
 
-  const spaLabel = isMixed ? `${fmtSPA(minBand)}–${fmtSPA(maxBand)}` : String(spa);
+  const exact = EXACT_YEARS[year];
+  const spaLabel = exact ? exact.spaLabel : (isMixed ? `${fmtSPA(minBand)}–${fmtSPA(maxBand)}` : String(spa));
   const retYearLabel = isMixed ? `${minRetYear}–${maxRetYear}` : String(retYear);
   const yearsLeftNote = isMixed
     ? `Your exact date depends on your birth month — use the calculator above for your precise state pension age and retirement date.`
@@ -80,19 +117,100 @@ for (let year = 1955; year <= 1975; year++) {
   const pension20 = calcPension(20).toFixed(2);
   const slug = `born-${year}`;
 
+  const pageTitle = exact ? `Born in ${year}? Your Exact UK State Pension Date by Birthday`
+    : isTreated ? `Born in ${year}? When Can I Retire | UK State Pension Age` : `State Pension Age Calculator Born ${year} — When Will I Get My UK State Pension?`;
+  const pageDesc = exact ? `Born in ${year}: State Pension age is ${spaLabel}, reached between ${exact.window.replace(' – ', ' and ')}. Find your date by birthday in the official timetable.`
+    : isTreated ? `Born in ${year}, your UK State Pension age is ${spaLabel} — you can claim from ${retYearLabel}. Calculate your exact date and weekly amount.` : `Born in ${year}? Your UK state pension age is ${spaLabel}. You will reach state pension age in ${retYearLabel}. Calculate your exact retirement date and estimated weekly pension amount. Free.`;
+
+  const bandsText = exact ? exact.rows.map(r => `born ${r[0]}: age ${r[1]}, reached ${r[2]}`).join('; ') : '';
+  const answerAge = exact ? `It depends on your exact date of birth: ${bandsText}.` : '';
+  const answerWhen = exact ? `Between ${exact.window.replace(' – ', ' and ')}, depending on your birthday. ${exact.monthEnd}` : '';
+  const answerClaim = 'No. You have to claim it. If you have not received an invitation letter and you are within 3 months of your State Pension age, you can request an invitation code. If you reach State Pension age in the next 4 months, you can also claim by phone.';
+
+  const ldAge = exact ? answerAge : `If you were born in ${year}, your UK state pension age is ${spaLabel}. You will be able to claim your state pension from ${retYearLabel}. ${yearsLeftNote}`;
+  const ldWhen = exact ? answerWhen : `If you were born in ${year}, you will reach state pension age (${spaLabel}) in ${retYearLabel}. Your exact retirement date depends on your specific birth month. Use our calculator above to get your precise retirement date based on your birth month.`;
+  const ldClaim = exact ? `,
+        {
+          "@type": "Question",
+          "name": "Is the State Pension paid automatically if I was born in ${year}?",
+          "acceptedAnswer": { "@type": "Answer", "text": "${answerClaim}" }
+        }` : '';
+
+  const visAge = exact ? answerAge : `If you were born in ${year}, your UK state pension age is <strong>${spaLabel}</strong>. You can claim your state pension from <strong>${retYearLabel}</strong>. Your exact date depends on your specific birth month — use the calculator above to find your precise retirement date.`;
+  const visExtra = exact ? `
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">When exactly will I reach state pension age if born in ${year}?</button>
+    <div class="faq-a">${answerWhen}</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Is the State Pension paid automatically if I was born in ${year}?</button>
+    <div class="faq-a">${answerClaim}</div>
+  </div>` : '';
+
+  const thirdCard = exact
+    ? `<div class="s-stat"><div class="sv" style="font-size:1rem">${exact.window}</div><div class="sl">Date reached</div></div>`
+    : `<div class="s-stat"><div class="sv">${yearsLeft > 0 ? yearsLeft + ' yrs' : 'Now'}</div><div class="sl">${yearsLeft > 0 ? 'Years to go' : 'Already eligible'}</div></div>`;
+
+  const dayField = exact ? `
+
+    <div class="form-group">
+      <label>Birth Day</label>
+      <select id="birthDay">
+        ${Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('')}
+      </select>
+    </div>` : '';
+
+  const factsPara = exact
+    ? `People born in ${year} do not share one State Pension age. It rises from 66 to 67 month by month for anyone born between 6 April 1960 and 5 March 1961, so two people born in ${year} can start on different dates. See also <a href="/born-${exact.other}/">born in ${exact.other}</a>.`
+    : `If you were born in ${year}, you fall into the <strong>state pension age ${spaLabel}</strong> cohort. The earliest you can claim your state pension is in <strong>${retYearLabel}</strong>. ${yearsLeftNoteAlt}`;
+
+  const exactSection = exact ? `
+
+  <h2 style="margin-top:0">When Will I Get My State Pension if Born in ${year}?</h2>
+  <p>People born in ${year} reach State Pension age between <strong>${exact.window.replace(' – ', ' and ')}</strong>. Find your date of birth in the table.</p>
+  <div style="overflow-x:auto">
+  <table class="data-table">
+    <thead><tr><th>Date of birth</th><th>State Pension age</th><th>Date reached</th></tr></thead>
+    <tbody>
+${exact.rows.map(r => `      <tr><td>${r[0]}</td><td>${r[1]}</td><td class="hl">${r[2]}</td></tr>`).join('\n')}
+    </tbody>
+  </table>
+  </div>
+  <p>${exact.monthEnd}</p>
+  <p style="font-size:.82rem">Source: <a href="https://www.gov.uk/government/publications/state-pension-age-timetable/state-pension-age-timetable">GOV.UK State Pension age timetable</a> (Pensions Act 2014).</p>
+
+  <h2>How to Claim if You Were Born in ${year}</h2>
+  <p>${answerClaim.replace('No. You have to claim it.', 'The State Pension is not paid automatically: you have to claim it.')} See <a href="https://www.gov.uk/new-state-pension/how-to-claim">how to claim on GOV.UK</a>. You can also delay claiming: see the <a href="/deferral/">deferral calculator</a>.</p>` : '';
+
+  // Exact retirement date from day, month and year; same month-end rule as the GOV.UK notes.
+  const exactScript = exact ? `
+
+function exactDate() {
+  const d = parseInt(document.getElementById('birthDay').value);
+  const m = parseInt(document.getElementById('birthMonth').value);
+  if (new Date(${year}, m - 1, d).getMonth() !== m - 1) return 'Invalid date';
+  if (m === 2 && d === 29) return 'See GOV.UK';
+  let extra = (${year} * 12 + m) - (1960 * 12 + 4) + (d >= 6 ? 1 : 0);
+  extra = Math.max(0, Math.min(12, extra));
+  const total = m - 1 + extra;
+  const y = ${year} + 66 + Math.floor(total / 12);
+  const mm = total % 12;
+  return Math.min(d, new Date(y, mm + 1, 0).getDate()) + ' ' + MONTHS[mm] + ' ' + y;
+}` : '';
+
   const html = `<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${isTreated ? `Born in ${year}? When Can I Retire | UK State Pension Age` : `State Pension Age Calculator Born ${year} — When Will I Get My UK State Pension?`}</title>
-<meta name="description" content="${isTreated ? `Born in ${year}, your UK State Pension age is ${spaLabel} — you can claim from ${retYearLabel}. Calculate your exact date and weekly amount.` : `Born in ${year}? Your UK state pension age is ${spaLabel}. You will reach state pension age in ${retYearLabel}. Calculate your exact retirement date and estimated weekly pension amount. Free.`}">
+<title>${pageTitle}</title>
+<meta name="description" content="${pageDesc}">
 <meta name="keywords" content="state pension age calculator born ${year}, when will i get my state pension born ${year}, uk state pension ${year} birth year, british state pension born ${year}, state pension age ${year}${isTreated ? `, born ${year} when can i retire` : ''}">
 <link rel="canonical" href="https://state-pension-calculator.co.uk/born-${year}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
 <meta property="og:title" content="State Pension Age for People Born in ${year} — UK Calculator">
-<meta property="og:description" content="Born in ${year}: your state pension age is ${spaLabel}, retirement from ${retYearLabel}. Calculate your estimated weekly pension based on your NI years.">
+<meta property="og:description" content="${exact ? pageDesc : `Born in ${year}: your state pension age is ${spaLabel}, retirement from ${retYearLabel}. Calculate your estimated weekly pension based on your NI years.`}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://state-pension-calculator.co.uk/born-${year}/">
 <meta property="og:image" content="https://state-pension-calculator.co.uk/og-image.svg">
@@ -118,7 +236,7 @@ for (let year = 1955; year <= 1975; year++) {
         {
           "@type": "Question",
           "name": "What is the state pension age if I was born in ${year}?",
-          "acceptedAnswer": { "@type": "Answer", "text": "If you were born in ${year}, your UK state pension age is ${spaLabel}. You will be able to claim your state pension from ${retYearLabel}. ${yearsLeftNote}" }
+          "acceptedAnswer": { "@type": "Answer", "text": "${ldAge}" }
         },
         {
           "@type": "Question",
@@ -128,8 +246,8 @@ for (let year = 1955; year <= 1975; year++) {
         {
           "@type": "Question",
           "name": "When exactly will I reach state pension age if born in ${year}?",
-          "acceptedAnswer": { "@type": "Answer", "text": "If you were born in ${year}, you will reach state pension age (${spaLabel}) in ${retYearLabel}. Your exact retirement date depends on your specific birth month. Use our calculator above to get your precise retirement date based on your birth month." }
-        }
+          "acceptedAnswer": { "@type": "Answer", "text": "${ldWhen}" }
+        }${ldClaim}
       ]
     },
     {
@@ -239,12 +357,12 @@ for (let year = 1955; year <= 1975; year++) {
     <div class="summary-grid">
       <div class="s-stat"><div class="sv">${spaLabel}</div><div class="sl">State Pension Age</div></div>
       <div class="s-stat"><div class="sv">${retYearLabel}</div><div class="sl">Earliest Claim Year</div></div>
-      <div class="s-stat"><div class="sv">${yearsLeft > 0 ? yearsLeft + ' yrs' : 'Now'}</div><div class="sl">${yearsLeft > 0 ? 'Years to go' : 'Already eligible'}</div></div>
-    </div>
+      ${thirdCard}
+    </div>${dayField}
 
     <div class="form-group">
       <label>Birth Month</label>
-      <select id="birthMonth" onchange="calcRetDate()">
+      <select id="birthMonth">
         ${MONTHS.map((m,i) => `<option value="${i+1}">${m}</option>`).join('')}
       </select>
     </div>
@@ -280,10 +398,10 @@ for (let year = 1955; year <= 1975; year++) {
 </div>
 
 <div class="content">
-  <a href="/" class="back-link">← Back to main calculator</a>
+  <a href="/" class="back-link">← Back to main calculator</a>${exactSection}
 
   <h2>State Pension Facts for People Born in ${year}</h2>
-  <p>If you were born in ${year}, you fall into the <strong>state pension age ${spaLabel}</strong> cohort. The earliest you can claim your state pension is in <strong>${retYearLabel}</strong>. ${yearsLeftNoteAlt}</p>
+  <p>${factsPara}</p>
 
   <p>To receive the <strong>full new state pension of £${pension35} per week</strong>, you need 35 qualifying National Insurance years. If you started work at 21, by ${maxRetYear} you would have accumulated ${maxRetYear - year - 21} potential qualifying years (assuming no gaps).</p>
 
@@ -314,8 +432,8 @@ for (let year = 1955; year <= 1975; year++) {
   <h2>Frequently Asked Questions — Born in ${year}</h2>
   <div class="faq-item">
     <button class="faq-q" onclick="toggleFaq(this)">What is the state pension age if I was born in ${year}?</button>
-    <div class="faq-a">If you were born in ${year}, your UK state pension age is <strong>${spaLabel}</strong>. You can claim your state pension from <strong>${retYearLabel}</strong>. Your exact date depends on your specific birth month — use the calculator above to find your precise retirement date.</div>
-  </div>
+    <div class="faq-a">${visAge}</div>
+  </div>${visExtra}
   <div class="faq-item">
     <button class="faq-q" onclick="toggleFaq(this)">How much state pension will I get if born in ${year}?</button>
     <div class="faq-a">With 35 qualifying NI years, you will receive the full new state pension of <strong>£${pension35}/week</strong> (£${Math.round(parseFloat(pension35)*52).toLocaleString()}/year) at 2026/27 rates. With 30 years: £${calcPension(30).toFixed(2)}/week. With 20 years: £${calcPension(20).toFixed(2)}/week. You need a minimum of 10 NI years to receive any state pension.</div>
@@ -387,7 +505,7 @@ function calculate() {
   document.getElementById('r-sub').textContent = niYears < 10 ? 'Need at least 10 NI years' : 'Based on ' + niYears + ' qualifying NI years · 2026/27 rates';
   document.getElementById('r-monthly').textContent = '£' + monthly.toFixed(2);
   document.getElementById('r-annual').textContent = '£' + Math.round(annual).toLocaleString();
-  document.getElementById('r-retdate').textContent = retDate;
+  document.getElementById('r-retdate').textContent = ${exact ? 'exactDate()' : 'retDate'};
   document.getElementById('result').style.display = 'block';
   document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
@@ -395,7 +513,7 @@ function calculate() {
 function toggleFaq(btn) {
   btn.classList.toggle('open');
   btn.nextElementSibling.classList.toggle('open');
-}
+}${exactScript}
 </script>
 </body>
 </html>`;

@@ -15,7 +15,7 @@ One core calculator plus 31 sub-pages and an embeddable widget: 21 birth-year pa
 - Voluntary Class 3 NI: £956.80 / year (£18.40 / week)
 - Voluntary Class 2 NI: £189.80 / year (£3.65 / week) — self-employed only
 - Deferral uplift: +1% per 9 weeks deferred = **+5.78% / year**
-- State Pension age: currently 66, rising to 67 (2026–2028), 68 proposed (2044–2046)
+- State Pension age: rising from 66 to 67 (2026–2028; born 6 Apr 1960 – 5 Mar 1961 get 66 + 1 to 11 months), then 68 (2044–2046) under current law
 
 ## Formulas
 
